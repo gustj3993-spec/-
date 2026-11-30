@@ -1,0 +1,7 @@
+{
+  "name": "MUSINSA RELOADED",
+  "description": "Premium editorial fashion e-commerce and OOTD community platform with interactive style grids, AI fit matching, live A/B voting, and real-time co-shopping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

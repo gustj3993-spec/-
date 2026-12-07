@@ -239,6 +239,22 @@ export function getBrandHomepageUrl(brandName: string): string {
   );
 }
 
+export function resolveAssetUrl(src: string): string {
+  if (
+    !src ||
+    src.startsWith('data:') ||
+    src.startsWith('http://') ||
+    src.startsWith('https://') ||
+    src.startsWith('blob:')
+  ) {
+    return src;
+  }
+  const base = import.meta.env.BASE_URL || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanSrc = src.startsWith('/') ? src.slice(1) : src;
+  return `${normalizedBase}${cleanSrc}`;
+}
+
 export function formatKrw(amount: number): string {
   return `${amount.toLocaleString('ko-KR')}원`;
 }

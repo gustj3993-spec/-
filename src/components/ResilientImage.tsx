@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Shirt } from 'lucide-react';
+import { resolveAssetUrl } from '../data/fashionData';
 
 interface ResilientImageProps {
   src: string;
@@ -15,6 +16,11 @@ export function ResilientImage({
   titleFallback,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+  const resolvedSrc = resolveAssetUrl(src);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
 
   if (hasError) {
     return (
@@ -33,7 +39,7 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

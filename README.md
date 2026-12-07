@@ -29,11 +29,17 @@ npm run lint
 npm run build
 ```
 
-## GitHub 업로드 방법
+## GitHub 업로드 및 GitHub Pages 배포 방법
 
-이 저장소는 로컬 Git 초기화(`main` 브랜치)와 `.gitignore`, GitHub Actions CI 설정이 준비되어 있습니다. GitHub에서 새 빈 저장소를 만든 뒤 아래 명령으로 바로 푸시할 수 있습니다.
+이 저장소는 로컬 Git 초기화(`main` 브랜치)와 `.gitignore`, GitHub Actions CI 및 GitHub Pages 자동 배포 워크플로우(`.github/workflows/deploy.yml`)가 준비되어 있습니다.
+
+1. GitHub에서 새 저장소를 만든 뒤 아래 명령으로 푸시합니다.
 
 ```bash
 git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
 git push -u origin main
 ```
+
+2. GitHub 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+3. 이후 `main` 브랜치에 푸시할 때마다 자동으로 빌드되어 `https://<YOUR_USERNAME>.github.io/<YOUR_REPO>/` 주소로 배포됩니다.
+

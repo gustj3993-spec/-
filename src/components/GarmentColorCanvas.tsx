@@ -4,6 +4,7 @@ import {
   GarmentPixelMode,
   ProductColorVariant,
   ProductItem,
+  resolveAssetUrl,
 } from '../data/fashionData';
 import { ResilientImage } from './ResilientImage';
 
@@ -379,7 +380,7 @@ export function GarmentColorCanvas({
     let cancelled = false;
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = product.image;
+    img.src = resolveAssetUrl(product.image);
 
     img.onload = () => {
       if (cancelled) return;
